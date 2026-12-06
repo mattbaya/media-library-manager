@@ -115,7 +115,7 @@ The application uses a SQLite database for metadata caching, enabling instant qu
 | Dependency | Purpose | Installation |
 |------------|---------|--------------|
 | Python 3.x | Core runtime | Pre-installed on most systems |
-| FFmpeg | Video analysis and conversion | `brew install ffmpeg` (macOS) or `apt install ffmpeg` (Linux) |
+| FFmpeg | Video analysis and conversion | `brew install ffmpeg` (macOS, Apple Silicon Homebrew at `/opt/homebrew`) or `apt install ffmpeg` (Linux) |
 | SQLite | Database (built into Python) | No additional install needed |
 
 ### Optional Dependencies
@@ -651,7 +651,9 @@ Mount network media drive (macOS):
 ```bash
 ./mountsmb.sh
 ```
-Note: Edit this script to configure your SMB share credentials.
+Set `SMB_USERNAME`, `SMB_PASSWORD` and `SMB_HOST` in your environment before running it (the script reads them; nothing is hard-coded). Note that `mount volume` can show a macOS login dialog if the credentials are rejected.
+
+On an always-on Mac, a LaunchAgent that re-checks the mount every few minutes and remounts it (reading the password from the keychain, not from a file) avoids manual remounts.
 
 ### TV/trim-nightly-talk-shows.sh
 Automated cleanup of old talk show recordings:

@@ -68,8 +68,9 @@ This is a comprehensive media library management system with a primary Python ap
    - **scan_and_convert.py** - Batch conversion for >1080p videos
 
 5. **mountsmb.sh** - Network drive mounting script
-   - Mounts SMB share at /Volumes/media
-   - **Security Note**: Contains hardcoded credentials
+   - Mounts SMB share at /Volumes/media via AppleScript `mount volume`
+   - Reads `SMB_USERNAME`, `SMB_PASSWORD` and `SMB_HOST` from environment variables (no credentials in the script)
+   - For unattended reconnects the download Mac uses a separate watcher (`~/bin/reconnect_smb.sh`, LaunchAgent `com.baya.reconnectsmb`) that takes the password from the macOS keychain; NAS is BayaNAS at 192.168.1.33
 
 6. **TV/trim-nightly-talk-shows.sh** - Automated cleanup
    - Deletes talk show recordings older than 7 days
@@ -92,6 +93,7 @@ This is a comprehensive media library management system with a primary Python ap
 - **FFmpeg** - Video processing and analysis
 - **subliminal** - Subtitle downloading (pip install subliminal) 
 - **rclone** - Cloud backup/sync (brew install rclone)
+- **Homebrew**: use the Apple Silicon install in `/opt/homebrew` (Intel `/usr/local` Homebrew is gone; ffmpeg/rclone etc. must be arm64 builds)
 - **SQLite** - Built into Python, no additional install needed
 
 ### Key Features
